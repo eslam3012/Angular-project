@@ -1,0 +1,81 @@
+.admin-wrapper {
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* شريط التنقل العلوي باللون الأحمر المعتمد برة */
+.top-navbar {
+  background-color: #bd0000 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  height: 60px;
+}
+
+.admin-name {
+  font-size: 0.95rem;
+}
+
+.page-body {
+  margin-top: 60px;
+}
+
+.container-row {
+  min-height: calc(100vh - 60px);
+}
+
+/* القائمة الجانبية الموحدة */
+.sidebar-wrapper {
+  width: 260px;
+  background-color: #ffffff;
+  border-left: 1px solid #e9ecef;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+}
+
+.admin-sidebar .list-group-item {
+  background-color: transparent;
+  color: #495057 !important;
+  font-weight: 500;
+  border: none !important;
+  transition: all 0.25s ease;
+  font-size: 0.95rem;
+}
+
+.admin-sidebar .list-group-item:hover:not(.active) {
+  background-color: #f8f9fa;
+  color: #6c0c1e !important;
+}
+
+/* التبويب المختار باللون الأحمر المظبوط من برة */
+.admin-sidebar .list-group-item.active {
+  background-color: #bd0000 !important;
+  color: #ffffff !important;
+  font-weight: bold;
+  border-radius: 6px;
+  margin: 2px 10px;
+  box-shadow: 0 4px 12px rgba(108, 12, 30, 0.2);
+}
+
+.header-section {
+  font-size: 0.75rem;
+  color: #adb5bd !important;
+  letter-spacing: 0.5px;
+  margin-top: 10px;
+}
+
+.main-content-area {
+  background-color: #f4f6f9 !important;
+  min-height: calc(100vh - 60px);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.logout-btn {
+  color: #dc3545 !important;
+  font-weight: bold !important;
+}
+
+.logout-btn:hover {
+  background-color: #fff5f5 !important;
+}

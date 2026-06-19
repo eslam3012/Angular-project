@@ -1,0 +1,207 @@
+<div class="container-fluid p-0" dir="rtl">
+
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+      <h4 class="fw-bold text-dark mb-1">مرحبًا بك في نظام التقييم الطلابي</h4>
+      <p class="text-muted small m-0">لوحة القيادة الرئيسية لمتابعة الأداء والإحصائيات</p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <div class="filter-box">
+        <label class="small text-muted d-block mb-1">السنة الدراسية</label>
+        <select class="form-select form-select-sm border-0 shadow-sm px-3.5">
+         <!-- <option>2025 - 2026</option> -->
+          <option>2024 - 2025</option>
+          <option>2023 - 2024</option>
+        </select>
+      </div>
+      <div class="filter-box">
+        <label class="small text-muted d-block mb-1">الفصل الدراسي</label>
+        <select class="form-select form-select-sm border-0 shadow-sm px-3.5">
+          <option>الفصل الأول</option>
+          <option>الفصل الثاني</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card stat-card shadow-sm border-0">
+        <div class="card-body d-flex justify-content-between align-items-center p-3">
+          <div class="text-end">
+            <span class="text-muted small d-block mb-1 fw-semibold">إجمالي الطلاب</span>
+            <h3 class="fw-bold m-0 text-dark">{{ stats.totalStudents }}</h3>
+            <span class="text-muted d-block mt-1 dashboard-mini-text">طالب</span>
+          </div>
+          <div class="stat-icon-box bg-red-light">
+            <i class="bi bi-people-fill text-red"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card stat-card shadow-sm border-0">
+        <div class="card-body d-flex justify-content-between align-items-center p-3">
+          <div class="text-end">
+            <span class="text-muted small d-block mb-1 fw-semibold">إجمالي المدرسين</span>
+            <h3 class="fw-bold m-0 text-dark">{{ stats.totalTeachers }}</h3>
+            <span class="text-muted d-block mt-1 dashboard-mini-text">مدرسين</span>
+          </div>
+          <div class="stat-icon-box bg-success-light">
+            <i class="bi bi-person-badge-fill text-success"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card stat-card shadow-sm border-0">
+        <div class="card-body d-flex justify-content-between align-items-center p-3">
+          <div class="text-end">
+            <span class="text-muted small d-block mb-1 fw-semibold">المواد الدراسية</span>
+            <h3 class="fw-bold m-0 text-dark">{{ stats.totalCourses }}</h3>
+            <span class="text-muted d-block mt-1 dashboard-mini-text">مادة</span>
+          </div>
+          <div class="stat-icon-box bg-primary-light">
+            <i class="bi bi-book-half text-primary"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card stat-card shadow-sm border-0">
+        <div class="card-body d-flex justify-content-between align-items-center p-3">
+          <div class="text-end">
+            <span class="text-muted small d-block mb-1 fw-semibold">الشكاوى الجديدة</span>
+            <h3 class="fw-bold m-0 text-dark">{{ stats.newComplaints }}</h3>
+            <span class="text-muted d-block mt-1 dashboard-mini-text">شكوى</span>
+          </div>
+          <div class="stat-icon-box bg-warning-light">
+            <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm custom-card">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3 px-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-clipboard-check-fill text-red fs-5"></i>
+            <h6 class="m-0 fw-bold text-dark">أحدث الدرجات</h6>
+          </div>
+          <button class="btn btn-sm btn-outline-dark dashboard-btn">عرض جميع الدرجات</button>
+        </div>
+        <div class="card-body px-3 pb-3 pt-2">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle text-end m-0 rounded-table">
+              <thead class="table-dark-red">
+                <tr>
+                  <th>اسم الطالب</th>
+                  <th>المادة</th>
+                  <th>الدرجة</th>
+                  <th>تاريخ الإدخال</th>
+                  <th>المدرس</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let grade of latestGrades">
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <i class="bi bi-person-circle fs-5 text-muted"></i>
+                      <span class="fw-semibold small">{{ grade.studentName }}</span>
+                    </div>
+                  </td>
+                  <td class="small">{{ grade.course }}</td>
+                  <td>
+                    <span class="badge fw-bold" [ngClass]="grade.grade >= 85 ? 'bg-success-light text-success' : 'bg-warning-light text-warning'">
+                      {{ grade.grade }}
+                    </span>
+                  </td>
+                  <td class="text-muted small">{{ grade.date }}</td>
+                  <td class="small fw-semibold">{{ grade.teacher }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm custom-card">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3 px-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-person-lines-fill text-red fs-5"></i>
+            <h6 class="m-0 fw-bold text-dark">المدرسون</h6>
+          </div>
+          <button class="btn btn-sm btn-outline-dark dashboard-btn">عرض جميع المدرسين</button>
+        </div>
+        <div class="card-body px-3 pb-3 pt-2">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle text-end m-0 rounded-table">
+              <thead class="table-dark-red">
+                <tr>
+                  <th>الاسم</th>
+                  <th>المادة</th>
+                  <th>البريد الإلكتروني</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let teacher of teachersList">
+                  <td class="fw-semibold small">{{ teacher.name }}</td>
+                  <td class="small">{{ teacher.course }}</td>
+                  <td class="text-muted small">{{ teacher.email }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm custom-card mb-4">
+    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3 px-3">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-chat-left-dots-fill text-red fs-5"></i>
+        <h6 class="m-0 fw-bold text-dark">أحدث الشكاوى</h6>
+      </div>
+      <button class="btn btn-sm btn-outline-dark dashboard-btn">عرض جميع الشكاوى</button>
+    </div>
+    <div class="card-body px-3 pb-3 pt-2">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle text-end m-0 rounded-table">
+          <thead class="table-dark-red">
+            <tr>
+              <th>كود الشكوى</th>
+              <th>الطالب</th>
+              <th>الموضوع</th>
+              <th>تاريخ الإرسال</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of latestComplaints">
+              <td class="fw-bold small text-muted">{{ item.id }}</td>
+              <td class="fw-semibold small">{{ item.student }}</td>
+              <td class="small">{{ item.subject }}</td>
+              <td class="text-muted small">{{ item.date }}</td>
+              <td>
+                <span class="badge" [ngClass]="'bg-' + item.statusClass + '-light text-' + item.statusClass">
+                  {{ item.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>

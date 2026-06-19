@@ -1,0 +1,103 @@
+/* الألوان والدرجات المعتمدة */
+.text-red {
+  color: #6c0c1e !important;
+}
+
+.bg-red-light {
+  background-color: #fff0f2 !important;
+}
+
+.bg-success-light {
+  background-color: #ebfaf1 !important;
+}
+
+.bg-primary-light {
+  background-color: #e6f0ff !important;
+}
+
+.bg-warning-light {
+  background-color: #ad0101 !important;
+}
+
+.bg-secondary-light {
+  background-color: #f1f3f5 !important;
+}
+
+/* تنسيق بطاقات الإحصائيات */
+.stat-card {
+  border-radius: 10px !important;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-icon-box {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.3rem;
+}
+
+.dashboard-mini-text {
+  font-size: 0.75rem;
+}
+
+/* الفلاتر */
+.filter-box select {
+  background-color: #ffffff;
+  border-radius: 6px;
+  color: #495057;
+  font-weight: 500;
+}
+
+/* الجداول والكروت المخصصة */
+.custom-card {
+  border-radius: 12px !important;
+}
+
+.table-dark-red {
+  background-color: #6c0c1e !important;
+  color: #ffffff !important;
+}
+
+.table-dark-red th {
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 10px 12px !important;
+  border: none !important;
+}
+
+.rounded-table {
+  overflow: hidden;
+  border: 1px solid #f1f3f5;
+}
+
+.table tbody tr td {
+  padding: 12px !important;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.dashboard-btn {
+  font-size: 0.75rem !important;
+  border-radius: 6px !important;
+  border-color: #dee2e6 !important;
+  color: #495057 !important;
+}
+
+.dashboard-btn:hover {
+  background-color: #6c0c1e !important;
+  border-color: #6c0c1e !important;
+  color: #ffffff !important;
+}
+
+.badge {
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  font-size: 0.75rem !important;
+}

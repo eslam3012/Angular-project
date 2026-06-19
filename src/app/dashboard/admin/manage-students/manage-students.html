@@ -1,0 +1,66 @@
+<div class="students-container" dir="rtl">
+  <div class="page-header">
+    <h2 class="page-title">إدارة شؤون الطلاب</h2>
+    <button class="btn-add-student">
+      <i class="bi bi-plus-lg"></i> إضافة طالب جديد
+    </button>
+  </div>
+
+  <div class="filters-card">
+    <div class="search-box">
+      <input type="text" placeholder="ابحث باسم الطالب أو الرقم الأكاديمي..." class="form-control">
+    </div>
+    <div class="filter-selects">
+      <select class="form-select">
+        <option value="">كل الصفوف الدراسية</option>
+        <option value="1">الصف الأول</option>
+        <option value="2">الصف الثاني</option>
+        <option value="3">الصف الثالث</option>
+      </select>
+      <select class="form-select">
+        <option value="">كل الفصول</option>
+        <option value="A">فصل أ</option>
+        <option value="B">فصل ب</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th>الرقم الأكاديمي</th>
+          <th>اسم الطالب</th>
+          <th>الصف الدراسي</th>
+          <th>الفصل</th>
+          <th>حالة التقييم</th>
+          <th>الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#STU-1024</td>
+          <td>أحمد محمد علي</td>
+          <td>الصف الأول</td>
+          <td>فصل أ</td>
+          <td><span class="status-badge completed">مكتمل</span></td>
+          <td class="actions">
+            <button class="btn-edit" title="تعديل"><i class="bi bi-pencil-square"></i></button>
+            <button class="btn-delete" title="حذف"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+        <tr>
+          <td>#STU-1025</td>
+          <td>سارة خالد أحمد</td>
+          <td>الصف الأول</td>
+          <td>فصل ب</td>
+          <td><span class="status-badge pending">قيد المراجعة</span></td>
+          <td class="actions">
+            <button class="btn-edit" title="تعديل"><i class="bi bi-pencil-square"></i></button>
+            <button class="btn-delete" title="حذف"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

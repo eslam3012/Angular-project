@@ -1,0 +1,55 @@
+<div class="login-container d-flex align-items-center justify-content-center min-vh-100" dir="rtl">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6 order-lg-1">
+        <div class="card login-card p-4 p-md-5 border-0 shadow-lg text-center">
+
+          <h5 class="text-muted fw-normal mb-1">مرحباً بك في</h5>
+          <h2 class="main-title fw-bold mb-4">نظام التقييم الطلابي</h2>
+          <p class="text-secondary mb-4">تسجيل الدخول</p>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+            <div class="input-group mb-3 custom-input">
+              <span class="input-group-text bg-white border-start-0 text-muted">
+                <i class="bi bi-person"></i>
+              </span>
+              <input type="text" formControlName="username" class="form-control border-end-0 ps-0" placeholder="اسم المستخدم">
+            </div>
+
+            <div class="input-group mb-3 custom-input">
+              <span class="input-group-text bg-white border-start-0 text-muted">
+                <i class="bi bi-lock"></i>
+              </span>
+              <input type="password" formControlName="password" class="form-control border-end-0 ps-0" placeholder="كلمة المرور">
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4 small">
+              <a href="#" class="text-decoration-none text-muted">نسيت كلمة المرور؟</a>
+              <div class="form-check p-0 m-0 d-flex align-items-center gap-2">
+                <label class="form-check-label text-muted" for="rememberMe">تذكرني</label>
+                <input class="form-check-input float-none m-0" type="checkbox" id="rememberMe" formControlName="rememberMe">
+              </div>
+            </div>
+
+            <button type="submit" (click)="onLogin()" class="btn btn-primary w-100"
+                    [disabled]="loginForm.invalid">
+              تسجيل الدخول
+            </button>
+          </form>
+
+          <div class="small text-muted">
+            ليس لديك حساب؟ <a href="#" class="text-decoration-none fw-bold text-dark">تواصل مع الإدارة</a>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-6 order-lg-2 text-center">
+        <img src="assets/images/login-img2.png" alt="التقييم الطلابي" class="login-img img-fluid rounded-4 shadow-sm">
+      </div>
+
+    </div>
+  </div>
+</div>

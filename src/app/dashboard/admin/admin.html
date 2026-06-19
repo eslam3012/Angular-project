@@ -1,0 +1,72 @@
+<div class="admin-wrapper" dir="rtl">
+  <nav class="navbar navbar-expand navbar-dark fixed-top top-navbar px-4">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+
+      <a class="navbar-brand fw-bold m-0" href="#">التقييم الطلابي</a>
+
+      <div class="d-flex align-items-center gap-3 text-white">
+        <div class="position-relative cursor-pointer" style="margin-left: 10px;">
+          <i class="bi bi-bell-fill fs-5"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">3</span>
+        </div>
+        <div class="d-flex align-items-center cursor-pointer">
+          <span class="me-2 fw-semibold admin-name">مدير النظام</span>
+          <i class="bi bi-person-circle fs-4"></i>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <div class="container-fluid p-0 page-body">
+    <div class="d-flex container-row">
+
+      <div class="sidebar-wrapper">
+        <div class="list-group list-group-flush pt-3 admin-sidebar">
+
+          <a routerLink="/dashboard/admin/main" routerLinkActive="active" class="list-group-item list-group-item-action py-3 px-4 border-0 text-end">
+            <i class="bi bi-house-door-fill ms-2 fs-5"></i> لوحة التحكم
+          </a>
+
+          <div class="px-4 pt-3 pb-1 text-uppercase fw-bold header-section text-end">إدارة المستخدمين</div>
+
+          <a routerLink="/dashboard/admin/students" routerLinkActive="active" class="list-group-item list-group-item-action py-3 px-4 border-0 text-end">
+            <i class="bi bi-people-fill ms-2 fs-5"></i> الطلاب
+          </a>
+
+          <a routerLink="/dashboard/admin/teachers" routerLinkActive="active" class="list-group-item list-group-item-action py-3 px-4 border-0 text-end">
+            <i class="bi bi-person-badge-fill ms-2 fs-5"></i> المدرسون
+          </a>
+
+          <div class="px-4 pt-3 pb-1 text-uppercase fw-bold header-section text-end">الأكاديمي</div>
+
+          <a routerLink="/dashboard/admin/complaints" routerLinkActive="active" class="list-group-item list-group-item-action py-3 px-4 border-0 text-end">
+            <i class="bi bi-exclamation-triangle-fill ms-2 fs-5"></i> الشكاوى
+          </a>
+
+          <div class="px-4 pt-3 pb-1 text-uppercase fw-bold header-section text-end">التقارير والإحصائيات</div>
+
+          <a routerLink="/dashboard/admin/stats" routerLinkActive="active" class="list-group-item list-group-item-action py-3 px-4 border-0 text-end">
+            <i class="bi bi-bar-chart-line-fill ms-2 fs-5"></i> الإحصائيات
+          </a>
+
+          <a routerLink="/dashboard/admin/reports" routerLinkActive="active" class="list-group-item list-group-item-action py-3 px-4 border-0 text-end">
+            <i class="bi bi-file-earmark-bar-graph-fill ms-2 fs-5"></i> التقارير
+          </a>
+
+          <div class="border-top my-3 border-light opacity-25 mx-3"></div>
+
+          <a routerLink="/login" class="list-group-item list-group-item-action py-3 px-4 border-0 logout-btn text-end">
+            <i class="bi bi-box-arrow-left ms-2 fs-5"></i> تسجيل الخروج
+          </a>
+
+        </div>
+      </div>
+
+      <div class="flex-grow-1 p-4 bg-light main-content-area text-end">
+        <router-outlet></router-outlet>
+      </div>
+
+    </div>
+  </div>
+</div>

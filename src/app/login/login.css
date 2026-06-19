@@ -1,0 +1,79 @@
+/* الخلفية العامة مريحة للعين وبسيطة */
+.login-container {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* كارت تسجيل الدخول */
+.login-card {
+  background: #ffffff;
+  border-radius: 20px;
+}
+
+/* عنوان النظام */
+.main-title {
+  color: #212529;
+}
+
+/* تنسيق حقول الإدخال */
+.custom-input .input-group-text {
+  border: 1px solid #dee2e6;
+  border-radius: 0 10px 10px 0 !important;
+}
+
+.custom-input .form-control {
+  border: 1px solid #dee2e6;
+  border-radius: 10px 0 0 10px !important;
+  padding: 12px;
+}
+
+/* الزرار وهو منور */
+.btn-login {
+  background-color: #0d6efd !important;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  padding: 12px;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* الزرار وهو مطفى وباهت */
+.btn-login:disabled {
+  background-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.login-img {
+  max-height: 450px;
+  object-fit: contain;
+  border: none;
+}
+
+
+/* الخلفية بالدرجة الدقيقة جداً من صورتك */
+.login-container {
+  background-color: #b60c23 !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+/* كارت تسجيل الدخول الأبيض */
+.login-card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ضبط الصورة عشان تندمج تماماً */
+.login-img {
+  max-height: 420px;
+  object-fit: contain;
+  background-color: transparent !important; /* نضمن إن ملهاش خلفية تانية */
+}
