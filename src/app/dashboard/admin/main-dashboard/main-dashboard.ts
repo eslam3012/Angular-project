@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './main-dashboard.html',
-  styleUrl: './main-dashboard.css'
+  styleUrls: ['./main-dashboard.css']
 })
 export class MainDashboardComponent {
   // بيانات البطاقات العلوية

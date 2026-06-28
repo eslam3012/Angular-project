@@ -1,66 +1,78 @@
 <div class="students-container" dir="rtl">
+  <!-- رأس الصفحة -->
   <div class="page-header">
     <h2 class="page-title">إدارة شؤون الطلاب</h2>
-    <button class="btn-add-student">
-      <i class="bi bi-plus-lg"></i> إضافة طالب جديد
-    </button>
-  </div>
-
-  <div class="filters-card">
-    <div class="search-box">
-      <input type="text" placeholder="ابحث باسم الطالب أو الرقم الأكاديمي..." class="form-control">
-    </div>
-    <div class="filter-selects">
-      <select class="form-select">
-        <option value="">كل الصفوف الدراسية</option>
-        <option value="1">الصف الأول</option>
-        <option value="2">الصف الثاني</option>
-        <option value="3">الصف الثالث</option>
-      </select>
-      <select class="form-select">
-        <option value="">كل الفصول</option>
-        <option value="A">فصل أ</option>
-        <option value="B">فصل ب</option>
-      </select>
+    <div class="header-actions">
+      <div class="filter-box">
+        <label>السنة الدراسية:</label>
+        <select class="form-select">
+          <option value="2024-2025">2024 - 2025</option>
+          <option value="2023-2024">2023 - 2024</option>
+        </select>
+      </div>
     </div>
   </div>
 
+  <!-- جدول عرض الطلاب -->
   <div class="table-card">
     <table class="students-table">
       <thead>
         <tr>
-          <th>الرقم الأكاديمي</th>
           <th>اسم الطالب</th>
-          <th>الصف الدراسي</th>
           <th>الفصل</th>
-          <th>حالة التقييم</th>
           <th>الإجراءات</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>#STU-1024</td>
           <td>أحمد محمد علي</td>
-          <td>الصف الأول</td>
-          <td>فصل أ</td>
-          <td><span class="status-badge completed">مكتمل</span></td>
-          <td class="actions">
-            <button class="btn-edit" title="تعديل"><i class="bi bi-pencil-square"></i></button>
-            <button class="btn-delete" title="حذف"><i class="bi bi-trash"></i></button>
+          <td>class A</td>
+          <td>
+            <!-- عند الضغط هنا يتم فتح المودال -->
+            <button class="btn-view-info" (click)="openModal()">
+              <i class="bi bi-eye"></i> عرض المعلومات
+            </button>
           </td>
         </tr>
         <tr>
-          <td>#STU-1025</td>
           <td>سارة خالد أحمد</td>
-          <td>الصف الأول</td>
-          <td>فصل ب</td>
-          <td><span class="status-badge pending">قيد المراجعة</span></td>
-          <td class="actions">
-            <button class="btn-edit" title="تعديل"><i class="bi bi-pencil-square"></i></button>
-            <button class="btn-delete" title="حذف"><i class="bi bi-trash"></i></button>
+          <td>class B</td>
+          <td>
+            <button class="btn-view-info" (click)="openModal()">
+              <i class="bi bi-eye"></i> عرض المعلومات
+            </button>
           </td>
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <!-- الـ *ngIf هنا هتعمل السحر وتخفي المربع تماماً إلا لو ضغطت على الزرار -->
+  <div class="info-modal-backdrop" *ngIf="isModalOpen">
+    <div class="info-modal-card">
+      <div class="modal-header">
+        <h3>تفاصيل الطالب</h3>
+        <!-- عند الضغط على الـ X يتم غلق المودال -->
+        <button class="btn-close-modal" (click)="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-row">
+          <span class="info-label">اسم الطالب:</span>
+          <span class="info-value">أحمد محمد علي</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Class:</span>
+          <span class="info-value"> A </span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">رقم الهاتف:</span>
+          <span class="info-value">01012345678</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">معلومات إضافية:</span>
+          <span class="info-value">طالب متميز وملتزم بالحضور، مستواه الأكاديمي ممتاز في المواد العلمية.</span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

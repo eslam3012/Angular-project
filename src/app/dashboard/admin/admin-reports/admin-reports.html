@@ -1,1 +1,38 @@
-<p>admin-reports works!</p>
+<div class="students-container" dir="rtl">
+  <div class="page-header">
+    <h2 class="page-title">تقارير أداء المواد الدراسية</h2>
+    <div class="filter-box">
+      <label>اختر المادة للتقرير:</label>
+      <select class="form-select" [(ngModel)]="selectedSubject" (change)="onSubjectChange()" >
+        <option value="الرياضيات">الرياضيات</option>
+        <option value="الفيزياء">الفيزياء</option>
+        <option value="الكيمياء">الكيمياء</option>
+        <option value="علوم الحاسب">علوم الحاسب</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th>اسم الطالب</th>
+          <th>المادة</th>
+          <th style="text-align: center;">الدرجة المرصودة</th>
+          <th>تاريخ الرصد</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let report of reportsList">
+          <td style="font-weight: 600;">{{ report.studentName }}</td>
+          <td>{{ report.subject }}</td>
+          <td style="text-align: center;" class="fw-bold text-danger">{{ report.grade }} / 100</td>
+          <td>{{ report.date }}</td>
+        </tr>
+        <tr *ngIf="reportsList.length === 0">
+          <td colspan="4" style="text-align: center; color: #888; padding: 25px;">لا توجد درجات مرصودة لهذه المادة حالياً لإنشاء تقريرها.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

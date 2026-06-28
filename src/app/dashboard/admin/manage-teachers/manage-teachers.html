@@ -1,1 +1,27 @@
-<p>manage-teachers works!</p>
+<div class="students-container" dir="rtl">
+  <div class="page-header">
+    <h2 class="page-title">إدارة أعضاء هيئة التدريس (المدرسون)</h2>
+  </div>
+
+  <div class="table-card">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th>كود المدرس</th>
+          <th>الاسم بالكامل</th>
+          <th>البريد الإلكتروني</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let teacher of teachersList">
+          <td>{{ teacher.teacherId || teacher.id }}</td>
+          <td style="font-weight: 600;">{{ teacher.name }}</td>
+          <td>{{ teacher.email }}</td>
+        </tr>
+        <tr *ngIf="teachersList.length === 0">
+          <td colspan="3" style="text-align: center; color: #888; padding: 25px;">لا يوجد مدرسين مسجلين في النظام حالياً.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

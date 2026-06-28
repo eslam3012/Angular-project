@@ -33,3 +33,14 @@ export const routes: Routes = [
   { path: 'dashboard/student', component: StudentComponent },
   { path: '**', redirectTo: 'login' }
 ];
+
+
+/*import { ManageTeachersComponent } from './manage-teachers/manage-teachers.component';
+import { ManageComplaintsComponent } from './manage-complaints/manage-complaints.component';
+import { StatsComponent } from './stats/stats.component';
+
+// داخل مصفوفة الـ children الخاصة بـ dashboard/admin:
+{ path: 'teachers', component: ManageTeachersComponent },
+{ path: 'complaints', component: ManageComplaintsComponent },
+{ path: 'stats', component: StatsComponent },
+{ path: 'reports', component: StatsComponent }*/

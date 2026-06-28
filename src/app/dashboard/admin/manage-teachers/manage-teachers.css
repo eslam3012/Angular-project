@@ -1,0 +1,75 @@
+/* تنسيقات عامة مأخوذة من الهوية البصرية الخاصة بك */
+.students-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.page-title {
+  color: #6c0c1e;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+.filter-box { display: flex; align-items: center; gap: 10px; font-weight: bold; color: #495057; }
+.form-select { padding: 8px 15px; border: 1px solid #ced4da; border-radius: 8px; }
+
+/* شبكة الكروت التفاعلية */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  color: #6c0c1e;
+  opacity: 0.8;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.stat-value {
+  margin: 5px 0 0 0;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ألوان حواف الكروت لمظهر جمالي */
+.border-maroon { border-right: 5px solid #6c0c1e; }
+.border-blue { border-right: 5px solid #0056b3; }
+.border-gold { border-right: 5px solid #ffc107; }
+.border-green { border-right: 5px solid #28a745; }
+
+/* جداول التقارير */
+.table-card { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow: hidden; }
+.students-table { width: 100%; border-collapse: collapse; text-align: right; }
+.students-table th { background-color: #6c0c1e; color: white; padding: 15px; font-weight: 600; }
+.students-table td { padding: 15px; border-bottom: 1px solid #f1f1f1; color: #333; }

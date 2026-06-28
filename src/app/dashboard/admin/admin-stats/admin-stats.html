@@ -1,1 +1,41 @@
-<p>admin-stats works!</p>
+<div class="students-container" dir="rtl">
+  <div class="page-header">
+    <h2 class="page-title">إحصائيات وتحليلات النظام العامة</h2>
+  </div>
+
+  <div class="stats-grid">
+    
+    <div class="stat-card border-maroon">
+      <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+      <div class="stat-info">
+        <span class="stat-label">إجمالي الطلاب المقيدين</span>
+        <h2 class="stat-value">{{ statsData.totalStudents }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card border-blue">
+      <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+      <div class="stat-info">
+        <span class="stat-label">إجمالي المدرسين</span>
+        <h2 class="stat-value">{{ statsData.totalTeachers }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card border-gold">
+      <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+      <div class="stat-info">
+        <span class="stat-label">متوسط درجات النظام</span>
+        <h2 class="stat-value">{{ statsData.averageGrade }}%</h2>
+      </div>
+    </div>
+
+    <div class="stat-card border-green">
+      <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+      <div class="stat-info">
+        <span class="stat-label">نسبة النجاح العامة</span>
+        <h2 class="stat-value">{{ statsData.passingRate }}%</h2>
+      </div>
+    </div>
+
+  </div>
+</div>

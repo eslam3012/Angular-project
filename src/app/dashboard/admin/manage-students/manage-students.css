@@ -8,42 +8,38 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
 .page-title {
-  color: #333;
-  font-size: 24px;
+  color: #6c0c1e;
+  font-size: 22px;
   font-weight: bold;
+  margin: 0;
 }
 
-.btn-add-student {
-  background-color: #6c0c1e;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.btn-add-student:hover {
-  background-color: #520815;
-}
-
-.filters-card {
-  background: white;
-  padding: 15px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+.filter-box {
   display: flex;
-  justify-content: space-between;
-  gap: 15px;
   align-items: center;
+  gap: 10px;
 }
 
-.search-box { flex: 1; }
-.filter-selects { display: flex; gap: 10px; }
+.filter-box label {
+  font-weight: bold;
+  color: #495057;
+}
+
+.form-select {
+  padding: 8px 15px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #495057;
+  font-weight: 500;
+}
 
 .table-card {
   background: white;
@@ -59,7 +55,7 @@
 }
 
 .students-table th {
-  background-color: #6c0c1e;
+  background-color: #767bff;
   color: white;
   padding: 15px;
   font-weight: 600;
@@ -67,25 +63,96 @@
 
 .students-table td {
   padding: 15px;
-  border-bottom: 1px solid #eee;
-  color: #444;
+  border-bottom: 1px solid #f1f1f1;
+  color: #333;
 }
 
-.status-badge {
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+.btn-view-info {
+  background-color: #f8f9fa;
+  color: #6c0c1e;
+  border: 1px solid #6c0c1e;
+  padding: 6px 15px;
+  border-radius: 6px;
   font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
-.status-badge.completed { background-color: #e8f5e9; color: #2e7d32; }
-.status-badge.pending { background-color: #fff3e0; color: #ef6c00; }
 
-.actions button {
+.btn-view-info:hover {
+  background-color: #6c0c1e;
+  color: white;
+}
+
+/* تنسيق شاشة عرض البيانات المنبثقة (Modal) */
+.info-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex; /* غيرها لـ none لو عايز تخفيها وتبدلها بـ Angular */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.info-modal-card {
+  background: white;
+  width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-header {
+  background: #45000d;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.btn-close-modal {
   background: none;
   border: none;
+  color: white;
+  font-size: 24px;
   cursor: pointer;
-  font-size: 16px;
-  margin: 0 5px;
 }
-.btn-edit { color: #0288d1; }
-.btn-delete { color: #d32f2f; }
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.info-row {
+  display: flex;
+  border-bottom: 1px solid #f1f1f1;
+  padding-bottom: 10px;
+}
+
+.info-label {
+  width: 120px;
+  font-weight: bold;
+  color: #6c0c1e;
+}
+
+.info-value {
+  flex: 1;
+  color: #333;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
